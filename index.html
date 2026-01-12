@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТЗ — Платформа Фандрайзингу Zlata Fortuna (1 тиждень, junior)</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin:0; padding:0; background:#f8f9fa; color:#212529; }
+        .container { max-width:1100px; margin:20px auto; padding:20px; background:white; border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+        header { background:#198754; color:white; padding:20px; text-align:center; border-radius:8px 8px 0 0; }
+        h1, h2, h3 { color:#198754; }
+        section { margin:24px 0; padding:16px; border-left:4px solid #198754; background:#f1f8f5; border-radius:4px; }
+        ul { padding-left:24px; }
+        .warning { color:#dc3545; font-weight:bold; }
+        table { width:100%; border-collapse:collapse; margin:16px 0; }
+        th, td { border:1px solid #dee2e6; padding:10px; text-align:left; }
+        th { background:#e9ecef; }
+        .deadline { font-size:1.1em; color:#dc3545; font-weight:bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Технічне Завдання — Платформа Фандрайзингу Zlata Fortuna</h1>
+    <p>Термін реалізації: <span class="deadline">1 тиждень</span><br>
+    Для junior-розробника | Дата: 12 січня 2026</p>
+    <p>Сайт компанії: <a href="https://zlatafortuna.com.ua/" style="color:white;">https://zlatafortuna.com.ua/</a></p>
+</header>
+
+<div class="container">
+
+<section id="overview">
+    <h2>Загальний опис проєкту</h2>
+    <p>Створити MVP платформи фандрайзингу (збір коштів на проєкти) з трьома мовами: англійська (default), українська, російська.</p>
+    <p>Основна ідея:</p>
+    <ul>
+        <li>Компанія Zlata Fortuna розміщує свої проєкти безкоштовно</li>
+        <li>Зовнішні користувачі розміщують свої проєкти за комісію від зібраних коштів (відсоток %)</li>
+    </ul>
+    <p class="warning">Фіксована оплата за розміщення проєкту може бути, якщо проєкт до 200 000$ — якщо більше, тільки модель «за відсоток».</p>
+</section>
+
+<section id="languages">
+    <h2>Мови інтерфейсу</h2>
+    <ul>
+        <li>Англійська (en) — мова за замовчуванням</li>
+        <li>Українська (ua)</li>
+        <li>Російська (ru)</li>
+    </ul>
+    <p>Реалізація: i18next / react-i18next або простий json-файл з перекладами + перемикач у шапці.</p>
+    <p>URL-структура: <code>/en/</code>, <code>/ua/</code>, <code>/ru/</code> або query-параметр <code>?lang=ru</code> (виберіть зручний варіант).</p>
+</section>
+
+<section id="scope-1week">
+    <h2>Обсяг на 1 тиждень (MVP)</h2>
+    <p>Потрібно реалізувати тільки найкритичніше — щоб платформа запустилася та працювала базово.</p>
+
+    <table>
+        <thead>
+            <tr><th>Пріоритет</th><th>Функціонал</th><th>Опис</th><th>Очікуваний термін</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Головна сторінка</td><td>Список активних проєктів (картки), пошукова стрічка, кнопки «Створити проєкт», «Увійти»</td><td>День 1–2</td></tr>
+            <tr><td>2</td><td>Реєстрація / Логін</td><td>Email + пароль (можна Google OAuth), підтвердження email не обов’язково</td><td>День 2</td></tr>
+            <tr><td>3</td><td>Створення проєкту</td><td>Форма: назва, короткий опис, мета сума, фото (1–3 шт), термін збору, категорія</td><td>День 3</td></tr>
+            <tr><td>4</td><td>Вибір моделі розміщення</td><td>Для звичайних користувачів — обов’язкове поле «Комісія платформи %» (10%). Для компанії — 0%</td><td>День 3–4</td></tr>
+            <tr><td>5</td><td>Сторінка проєкту</td><td>Назва, опис, фото, прогрес-бар (зібрано / мета), кнопка «Підтримати» (поки просто форма або заглушка платежу)</td><td>День 4–5</td></tr>
+            <tr><td>6</td><td>Особистий кабінет</td><td>Список моїх проєктів, редагування, перегляд зібраної суми (без виплат)</td><td>День 5–6</td></tr>
+            <tr><td>7</td><td>Адмін-панель (міні)</td><td>Список усіх проєктів, кнопки «Схвалити / Відхилити»</td><td>День 6–7</td></tr>
+            <tr><td>Додатково</td><td>Мови + responsive</td><td>Перемикач мов, адаптивність під мобільні</td><td>День 7</td></tr>
+        </tbody>
+    </table>
+
+    <p class="warning">Не встигаєте зробити платежі → залиште заглушку «Підтримати» з повідомленням «Платіжна система підключається».</p>
+</section>
+
+<section id="monetization">
+    <h2>Модель монетизації</h2>
+    <ul>
+        <li>Компанія Zlata Fortuna — комісія 0%</li>
+        <li>Зовнішні користувачі — комісія (10%, або фіксована в налаштуваннях платформи 500$)</li>
+    </ul>
+    <p>На MVP достатньо просто зберігати відсоток у базі. Реальний відрахунок комісії та виплати — за межами цього тижня.</p>
+</section>
+
+<section id="tech">
+    <h2>Рекомендований стек (вибір за розробником)</h2>
+    <ul>
+        <li>Frontend: React / Next.js / Vue</li>
+        <li>Backend: Node.js + Express / NestJS / Firebase</li>
+        <li>База: MongoDB / Supabase / Firebase Firestore / PostgreSQL</li>
+        <li>Аутентифікація: JWT або Firebase Auth</li>
+        <li>Хостинг: Vercel / Render / Railway (безкоштовний тариф для MVP)</li>
+    </ul>
+</section>
+
+<section id="deliverables">
+    <h2>Що має бути здано через 7 днів</h2>
+    <ul>
+        <li>Посилання на робочий сайт (staging / production)</li>
+        <li>Репозиторій Git (GitHub / GitLab) з доступом</li>
+        <li>Короткий опис, як запустити локально (README)</li>
+    </ul>
+</section>
+
+</div>
+
+</body>
+</html>
